@@ -1,0 +1,36 @@
+esphome:
+  name: battery-monitor
+
+esp32:
+  board: esp32-s3-devkitc-1
+
+wifi:
+  ssid: "wifi-name" # put ur wifi name here
+  password: "wifi-password" # put ur wifi password here
+
+web_server:
+  port: 80
+
+logger:
+
+external_components:
+  - source: github://syssi/esphome-jbd-bms@main
+
+ble_client:
+  - mac_address: A1:C1:41:31:8F:3E # put your BMS mac address here
+    id: bms_client
+
+# Define the BMS component at the root level
+jbd_bms_ble:
+  - id: my_bms
+    ble_client_id: bms_client
+
+sensor:
+  - platform: jbd_bms_ble
+    jbd_bms_ble_id: my_bms
+    total_voltage:
+      name: "Total Voltage"
+    current:
+      name: "Current"
+    state_of_charge:
+      name: "Remaining Capacity"
